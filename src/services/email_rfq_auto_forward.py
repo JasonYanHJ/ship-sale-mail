@@ -114,7 +114,8 @@ def reassign_saler(s, salers, email):
     # 负责名单配置：姓名 -> [(字段, 关键词)]
     responsibilities = {
         "Colin Zhu": [
-            ("subject", "Columbia"),
+            ("subject", "Columbia Shipmanagement"),
+            ("subject", "Columbia Cruise"),
             ("subject", "Wallem"),
             ("subject", "Berge Bulk"),
             ("subject", " Chellaram Shipping"),
