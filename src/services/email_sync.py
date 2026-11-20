@@ -231,6 +231,7 @@ class EmailSyncService:
                 # BSM 系统询价提示报价标明产品来源及品质。
                 # Teekay Marine (SINGAPORE) LTD 询价提示查询船队订单记录，保持价格一致。
                 # ShipServ 的 Poseidon Maritime Services Pte Ltd 询价提示先请魏总查看再安排报价。
+                # Wallem Group 询价提示指定三条船需报价运费，并与 Jamie 沟通。
                 subject = (parsed_email.get('subject') or '').lower()
                 additional_messages = []
                 if parsed_email.get('from_system') == 'Procure':
@@ -269,6 +270,10 @@ class EmailSyncService:
 
                 if parsed_email.get('from_system') == 'ShipServ' and 'poseidon maritime services pte ltd' in subject:
                     additional_messages.append("Poseidon的询价，请找魏总看过后再安排报价，谢谢~")
+
+                if 'wallem group' in subject:
+                    additional_messages.append(
+                        "Wallem以下三条船报价需报运费，运费要和Jamie沟通\n· Jenggala 21\n· Jenggala Bango\n· Jenggala Nassim")
 
                 additional_message = '\n'.join(
                     additional_messages) or None
