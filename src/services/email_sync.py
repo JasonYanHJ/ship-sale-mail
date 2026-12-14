@@ -232,6 +232,8 @@ class EmailSyncService:
                 # Teekay Marine (SINGAPORE) LTD 询价提示查询船队订单记录，保持价格一致。
                 # ShipServ 的 Poseidon Maritime Services Pte Ltd 询价提示先请魏总查看再安排报价。
                 # Wallem Group 询价提示指定三条船需报价运费，并与 Jamie 沟通。
+                # Synergy Denmark A/S 询价提示 PROSPERITY 船东付款问题，处理订单前与财务沟通。
+                # Berge Bulk 询价提示先与船上直接沟通确认资料，再准确报价。
                 subject = (parsed_email.get('subject') or '').lower()
                 additional_messages = []
                 if parsed_email.get('from_system') == 'Procure':
@@ -274,6 +276,14 @@ class EmailSyncService:
                 if 'wallem group' in subject:
                     additional_messages.append(
                         "Wallem以下三条船报价需报运费，运费要和Jamie沟通\n· Jenggala 21\n· Jenggala Bango\n· Jenggala Nassim")
+
+                if 'synergy denmark a/s' in subject:
+                    additional_messages.append(
+                        "Vessel XXX PROSPERITY的船东是韩国的，付款很有问题，请和财务部沟通后处理订单")
+
+                if 'berge bulk' in subject:
+                    additional_messages.append(
+                        "BERGE BULK 要求供应商直接联系船上，如果任何问题都请先和船上直接沟通好了在准确报价，避免报价了再要资料的情况")
 
                 additional_message = '\n'.join(
                     additional_messages) or None
